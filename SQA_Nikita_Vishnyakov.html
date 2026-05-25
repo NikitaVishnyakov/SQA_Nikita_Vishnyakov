@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikita Vishnyakov — Senior QA Engineer (Manual & Automation)</title>
+  <meta name="description"
+    content="Nikita Vishnyakov — Senior QA Engineer with 9+ years across the full SDLC. Manual & Automation, AI tooling (Claude Code, agents, MCP). Based in Kyiv, Ukraine." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%235C27FE'/><text x='16' y='22' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='16' font-weight='700' fill='white'>N</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --purple:#5C27FE;--purple-light:#7B52FF;--purple-pale:#EDE9FF;--purple-bg:#F3F0FF;
+      --text:#1A1A2E;--muted:#6B7280;--muted2:#9CA3AF;--white:#FFFFFF;--border:#E5E7EB;--radius:16px;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+
+    /* ─── NAV ─── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 6%;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+    nav.scrolled{box-shadow:0 2px 20px rgba(92,39,254,0.08)}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1rem;color:var(--text);text-decoration:none}
+    .logo-badge{width:32px;height:32px;background:var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem}
+    .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+    .nav-links a{font-size:.8rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
+    .nav-links a:hover{color:var(--purple)}
+    .nav-hire{display:flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff!important;padding:.55rem 1.3rem;border-radius:50px;font-size:.82rem;font-weight:600;text-decoration:none;transition:background .2s,transform .2s;letter-spacing:.02em}
+    .nav-hire:hover{background:var(--purple-light);transform:translateY(-1px)}
+    .ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+    .ham span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+    .mob-nav{display:none;position:fixed;inset:0;background:rgba(255,255,255,0.98);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+    .mob-nav.open{display:flex}
+    .mob-nav a{font-size:1.6rem;font-weight:700;color:var(--text);text-decoration:none}
+    .mob-nav a:hover{color:var(--purple)}
+    .mob-x{position:absolute;top:1.5rem;right:6%;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted)}
+
+    /* ─── HERO ─── */
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;padding:8rem 6% 4rem;position:relative;overflow:hidden;gap:2rem}
+    .hero-blob{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(540px,50vw);height:min(540px,50vw);background:var(--purple-bg);border-radius:50%;z-index:0;opacity:0;animation:fadeIn .7s .2s ease forwards}
+    .dot{position:absolute;border-radius:50%;background:var(--purple);animation:float-dot 6s ease-in-out infinite}
+    .dot1{width:14px;height:14px;top:38%;right:48%;animation-delay:0s}
+    .dot2{width:18px;height:18px;top:70%;right:32%;animation-delay:1.5s}
+    .dot3{width:12px;height:12px;top:22%;right:28%;animation-delay:3s}
+    @keyframes float-dot{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+    .triangle{position:absolute;bottom:22%;right:calc(4% + min(540px,50vw) - 60px);width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:52px solid var(--purple);opacity:.85;animation:float-dot 8s 2s ease-in-out infinite;z-index:1}
+    .hero-text{position:relative;z-index:2;max-width:580px}
+    .hero-eyebrow{font-size:.75rem;font-weight:600;color:var(--purple);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.3rem;opacity:0;animation:fadeUp .6s .1s ease forwards}
+    .hero h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.12;color:var(--text);margin-bottom:1rem;letter-spacing:-.02em;opacity:0;animation:fadeUp .6s .2s ease forwards}
+    .hero h1 em{font-style:normal;color:var(--purple)}
+    .hero-desc{font-size:.95rem;color:var(--muted);line-height:1.85;max-width:420px;margin-bottom:2.2rem;opacity:0;animation:fadeUp .6s .3s ease forwards}
+    .hero-btns{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .4s ease forwards}
+    .btn-solid{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff;padding:.8rem 1.8rem;border-radius:50px;font-size:.85rem;font-weight:600;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(92,39,254,0.28)}
+    .btn-solid:hover{background:var(--purple-light);transform:translateY(-2px);box-shadow:0 10px 28px rgba(92,39,254,0.35)}
+    .btn-outline{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--text);padding:.8rem 1.6rem;border-radius:50px;font-size:.85rem;font-weight:600;text-decoration:none;border:none;transition:color .2s}
+    .btn-outline:hover{color:var(--purple)}
+
+    /* Hero Right Terminal */
+    /* Initials avatar circle behind terminal */
+    .avatar-circle{position:absolute;right:calc(4% + min(540px,50vw)/2 - min(180px,17vw));top:50%;transform:translateY(-50%);width:min(360px,34vw);height:min(360px,34vw);background:var(--purple-pale);border-radius:50%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;z-index:1;opacity:0;animation:fadeIn .7s .3s ease forwards}
+    .avatar-initials{font-size:clamp(5rem,12vw,11rem);font-weight:900;color:var(--purple);opacity:.18;line-height:1;margin-bottom:-.1em;letter-spacing:-.04em;user-select:none}
+
+    .hero-right{position:relative;z-index:2;flex-shrink:0;width:min(460px,44vw);display:flex;flex-direction:column;gap:1.4rem;opacity:0;animation:fadeUp .7s .4s ease forwards}
+    .hero-terminal{background:#1A1A2E;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.22),0 0 0 1px rgba(255,255,255,0.06)}
+    .terminal-bar{background:#2a2a40;padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem}
+    .t-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+    .t-title{font-size:.72rem;color:rgba(255,255,255,.35);margin-left:.5rem;font-family:'Poppins',monospace;letter-spacing:.04em}
+    .terminal-body{padding:1.4rem 1.6rem;font-family:'Courier New',monospace;font-size:.8rem;line-height:1.85}
+    .t-line{color:rgba(255,255,255,.55)}
+    .t-blank{height:.4rem}
+    .t-indent{padding-left:1.4rem;color:rgba(255,255,255,.5)}
+    .t-kw{color:#c792ea}.t-fn{color:#82aaff}.t-str{color:#c3e88d}
+    .t-pass{color:#42e98c;font-weight:600}
+    .t-cursor{display:inline-block;color:var(--purple-light);animation:blink 1s step-end infinite;font-size:.9rem;margin-top:.2rem}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:.65rem}
+    .h-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple-bg);border:1px solid var(--purple-pale);border-radius:50px;padding:.45rem 1rem;font-size:.75rem;font-weight:600;color:var(--text)}
+    .h-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--purple);flex-shrink:0}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    /* ─── STATS BAR ─── */
+    .stats-bar{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--white);position:relative;z-index:2}
+    .stat-item{padding:2.3rem 1.6rem;text-align:center;border-right:1px solid var(--border);border-bottom:1px solid var(--border);opacity:0;transition:opacity .5s,transform .5s;transform:translateY(20px)}
+    .stat-item:nth-child(3n){border-right:none}
+    .stat-item:nth-last-child(-n+3){border-bottom:none}
+    .stat-item.visible{opacity:1;transform:none}
+    .stat-num{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--text);line-height:1;margin-bottom:.4rem}
+    .stat-lbl{font-size:.72rem;font-weight:600;color:var(--muted2);letter-spacing:.14em;text-transform:uppercase}
+
+    /* ─── LOGO STRIP ─── */
+    .logo-strip{padding:2.5rem 6%;display:flex;align-items:center;gap:3rem;border-bottom:1px solid var(--border);overflow:hidden;position:relative}
+    .logo-track{display:flex;align-items:center;gap:3rem;animation:scroll-logos 28s linear infinite;flex-shrink:0;white-space:nowrap}
+    .logo-track:hover{animation-play-state:paused}
+    @keyframes scroll-logos{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .logo-pill{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;color:var(--muted);padding:.4rem 1rem;border:1px solid var(--border);border-radius:50px;background:var(--white);white-space:nowrap;flex-shrink:0}
+
+    /* ─── SECTIONS ─── */
+    section{padding:6rem 6%;position:relative}
+    .section-label{font-size:.72rem;font-weight:700;color:var(--purple);letter-spacing:.22em;text-transform:uppercase;margin-bottom:.8rem}
+    .section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:.7rem;color:var(--text)}
+    .section-sub{font-size:.92rem;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:3rem}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* ─── SERVICES ─── */
+    #services{background:var(--white)}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+    .srv-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:2rem 1.8rem;text-align:center;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:default}
+    .srv-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(92,39,254,0.1);border-color:var(--purple-pale)}
+    .srv-icon{width:54px;height:54px;background:var(--purple-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.3rem;transition:background .3s}
+    .srv-card:hover .srv-icon{background:var(--purple)}
+    .srv-card:hover .srv-icon svg{stroke:#fff}
+    .srv-icon svg{width:24px;height:24px;stroke:var(--purple);stroke-width:1.6;fill:none;transition:stroke .3s}
+    .srv-name{font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:var(--text)}
+    .srv-desc{font-size:.8rem;color:var(--muted);line-height:1.75}
+
+    /* ─── ABOUT ─── */
+    #about{background:var(--purple-bg)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+    .about-photo-wrap{position:relative}
+    .about-avatar{width:100%;max-width:380px;aspect-ratio:1;background:var(--white);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:6rem;font-weight:900;color:var(--purple);opacity:.9;box-shadow:0 20px 60px rgba(92,39,254,0.12);position:relative;overflow:hidden;margin:0 auto}
+    .about-avatar::after{content:'NV';font-family:'Poppins',sans-serif;font-weight:900;font-size:5rem;background:linear-gradient(135deg,var(--purple),var(--purple-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .about-deco{position:absolute;width:80px;height:80px;background:var(--purple);border-radius:16px;bottom:-1.5rem;right:-1.5rem;opacity:.15;transform:rotate(15deg)}
+    .about-text .section-sub{margin-bottom:2rem}
+    .about-list{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin-bottom:2rem}
+    .about-list li{font-size:.88rem;color:var(--muted);padding-left:1.3rem;position:relative;line-height:1.6}
+    .about-list li::before{content:'▸';position:absolute;left:0;color:var(--purple);font-size:.7rem;top:.1rem}
+    .about-list li strong{color:var(--text);font-weight:600}
+
+    /* ─── EXPERIENCE ─── */
+    #experience{background:var(--white)}
+    .exp-list{display:flex;flex-direction:column;gap:1.4rem;max-width:860px}
+    .exp-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem 2rem;transition:box-shadow .3s,border-color .3s}
+    .exp-item:hover{box-shadow:0 8px 30px rgba(92,39,254,0.08);border-color:var(--purple-pale)}
+    .exp-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem}
+    .exp-role{font-size:1rem;font-weight:700;color:var(--text)}
+    .exp-badge{font-size:.68rem;font-weight:600;background:var(--purple-pale);color:var(--purple);padding:.25rem .75rem;border-radius:50px;letter-spacing:.06em;white-space:nowrap}
+    .exp-co{font-size:.78rem;font-weight:500;color:var(--purple);margin-bottom:.9rem}
+    .exp-section-title{font-size:.68rem;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.12em;margin:1rem 0 .5rem;padding-top:.5rem;border-top:1px solid var(--border)}
+    .exp-pts{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+    .exp-pts li{font-size:.83rem;color:var(--muted);padding-left:1.2rem;position:relative;line-height:1.65}
+    .exp-pts li::before{content:'·';position:absolute;left:.2rem;color:var(--purple);font-size:1.1rem;top:-.05rem}
+
+    /* ─── SKILLS ─── */
+    #skills{background:var(--purple-bg)}
+    .skills-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
+    .skill-group-title{font-size:.7rem;font-weight:700;color:var(--purple);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:2px solid var(--purple-pale)}
+    .skill-items{display:flex;flex-wrap:wrap;gap:.6rem}
+    .skill-pill{display:inline-flex;align-items:center;gap:.4rem;background:var(--white);border:1.5px solid var(--purple-pale);border-radius:50px;padding:.42rem 1rem;font-size:.8rem;font-weight:600;color:var(--text);transition:background .2s,border-color .2s,color .2s,transform .2s;cursor:default}
+    .skill-pill:hover{background:var(--purple);border-color:var(--purple);color:#fff;transform:translateY(-2px)}
+    .skill-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--purple);flex-shrink:0;transition:background .2s}
+    .skill-pill:hover::before{background:rgba(255,255,255,.7)}
+
+    /* ─── PROJECT ─── */
+    #project{background:var(--white)}
+    .project-card{max-width:820px;background:linear-gradient(135deg,var(--purple-bg) 0%,var(--white) 100%);border:1.5px solid var(--purple-pale);border-radius:var(--radius);padding:2.2rem 2.4rem;position:relative;overflow:hidden;transition:box-shadow .3s}
+    .project-card:hover{box-shadow:0 16px 48px rgba(92,39,254,0.12)}
+    .project-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:var(--purple);opacity:.05;border-radius:50%}
+    .project-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+    .project-name{font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:.3rem}
+    .project-tech{display:flex;gap:.5rem;flex-wrap:wrap}
+    .tech-tag{font-size:.7rem;font-weight:700;background:var(--purple);color:#fff;padding:.2rem .75rem;border-radius:50px;letter-spacing:.04em}
+    .project-desc{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:1.2rem}
+    .project-pts{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+    .project-pts li{font-size:.83rem;color:var(--muted);padding-left:1.2rem;position:relative;line-height:1.6}
+    .project-pts li::before{content:'▸';position:absolute;left:0;color:var(--purple);font-size:.7rem;top:.1rem}
+
+    /* ─── CERTIFICATIONS / EDUCATION ─── */
+    #certifications{background:var(--purple-bg)}
+    .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+    .cert-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:box-shadow .3s,border-color .3s}
+    .cert-card:hover{box-shadow:0 8px 30px rgba(92,39,254,0.08);border-color:var(--purple-pale)}
+    .cert-icon{width:40px;height:40px;flex-shrink:0;background:var(--purple-pale);border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .cert-icon svg{width:18px;height:18px;stroke:var(--purple);fill:none;stroke-width:1.8}
+    .cert-name{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:.25rem;line-height:1.4}
+    .cert-issuer{font-size:.75rem;color:var(--purple);font-weight:500}
+
+    /* ─── CONTACT ─── */
+    #contact{background:var(--purple);color:#fff;text-align:center}
+    #contact .section-label{color:rgba(255,255,255,.6)}
+    #contact .section-title{color:#fff}
+    #contact .section-sub{color:rgba(255,255,255,.7);margin:0 auto 2.5rem}
+    .contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;max-width:820px;margin:0 auto 3rem}
+    .contact-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:1.4rem 1.2rem;text-decoration:none;color:#fff;transition:background .2s,transform .2s;display:block;text-align:center}
+    .contact-card:hover{background:rgba(255,255,255,.18);transform:translateY(-4px)}
+    .contact-card-icon{width:38px;height:38px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto .7rem}
+    .contact-card-icon svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8}
+    .contact-card-lbl{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:.2rem}
+    .contact-card-val{font-size:.82rem;font-weight:500}
+    .contact-cta{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--purple);padding:.9rem 2.2rem;border-radius:50px;font-size:.88rem;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+    .contact-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+    /* ─── FOOTER ─── */
+    footer{padding:1.8rem 6%;background:var(--text);color:rgba(255,255,255,.5);font-size:.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+    footer a{color:rgba(255,255,255,.5);text-decoration:none}
+    footer a:hover{color:#fff}
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:900px){
+      .hero{flex-direction:column;padding:7rem 6% 2rem;min-height:auto;justify-content:flex-start}
+      .hero-right{display:none}
+      .hero-blob,.triangle,.dot,.avatar-circle{display:none}
+      .hero-text{max-width:100%;padding-bottom:2rem}
+      .stats-bar{grid-template-columns:1fr 1fr}
+      .stat-item:nth-child(3n){border-right:1px solid var(--border)}
+      .stat-item:nth-child(2n){border-right:none}
+      .stat-item:nth-last-child(-n+3){border-bottom:1px solid var(--border)}
+      .stat-item:nth-last-child(-n+2){border-bottom:none}
+      .about-grid{grid-template-columns:1fr;gap:3rem}
+      .nav-links{display:none}
+      .ham{display:flex}
+    }
+    @media(max-width:500px){
+      .stats-bar{grid-template-columns:1fr 1fr}
+      .contact-cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav id="nav">
+    <a href="#" class="logo">
+      <div class="logo-badge">N</div>
+      NIKITA VISHNYAKOV
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#contact" class="nav-hire">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Hire Me
+        </a></li>
+    </ul>
+    <button class="ham" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mob-nav" id="mob">
+    <button class="mob-x" id="mobx">✕</button>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#project">Project</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="home">
+    <div class="dot dot1"></div>
+    <div class="dot dot2"></div>
+    <div class="dot dot3"></div>
+    <div class="triangle"></div>
+
+
+    <div class="hero-text">
+      <div class="hero-eyebrow">Nikita Vishnyakov</div>
+      <h1>
+        Hello, my<br>
+        name's <em>Nikita.</em><br>
+        Senior QA<br>Engineer.
+      </h1>
+      <p class="hero-desc">
+        I ensure <strong>release reliability</strong> across the full SDLC — manual + automation QA, AI-driven test
+        workflows, production monitoring and relentless root cause analysis. <strong>9+ years</strong>, web & B2B SaaS.
+      </p>
+      <div class="hero-btns">
+        <a href="mailto:vnik96.96@gmail.com" class="btn-solid">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Contact Me
+        </a>
+        <a href="https://docs.google.com/document/d/1MrLz8gPCoI9yOrhkWq9MXpIOTpSkl-j-/edit?usp=sharing&amp;ouid=104041669079601420736&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <span class="t-dot" style="background:#FF5F57"></span>
+          <span class="t-dot" style="background:#FFBD2E"></span>
+          <span class="t-dot" style="background:#28CA42"></span>
+          <span class="t-title">test_runner.py</span>
+        </div>
+        <div class="terminal-body">
+          <div class="t-line"><span class="t-kw">import</span> pytest</div>
+          <div class="t-line"><span class="t-kw">from</span> pages <span class="t-kw">import</span> DashboardPage</div>
+          <div class="t-line t-blank"></div>
+          <div class="t-line"><span class="t-fn">@pytest.mark.regression</span></div>
+          <div class="t-line"><span class="t-kw">def</span> <span class="t-fn">test_campaign_flow</span>(driver):</div>
+          <div class="t-line t-indent"><span class="t-str">page</span> = DashboardPage(driver)</div>
+          <div class="t-line t-indent">page.<span class="t-fn">open_campaign</span>()</div>
+          <div class="t-line t-indent">page.<span class="t-fn">run_segment</span>()</div>
+          <div class="t-line t-indent"><span class="t-kw">assert</span> page.<span class="t-fn">is_delivered</span>()</div>
+          <div class="t-line t-blank"></div>
+          <div class="t-line t-pass">✓ PASSED &nbsp;[100%]</div>
+          <div class="t-line t-pass">✓ 847 passed · coverage 63.71%</div>
+          <div class="t-cursor">█</div>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <div class="h-badge"><span class="h-badge-dot"></span>Selenium + PyTest</div>
+        <div class="h-badge"><span class="h-badge-dot"></span>POM architecture</div>
+        <div class="h-badge"><span class="h-badge-dot"></span>AI Tooling · Claude Code</div>
+        <div class="h-badge"><span class="h-badge-dot"></span>9+ Years QA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <div class="stats-bar" id="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" data-target="9" data-suffix="+">0</div>
+      <div class="stat-lbl">Years in QA</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="5" data-suffix="+">0</div>
+      <div class="stat-lbl">Years Selenium Automation</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="2500" data-suffix="+">0</div>
+      <div class="stat-lbl">Test Suite Built</div>
+    </div>
+  </div>
+
+  <!-- ─── LOGO STRIP ─── -->
+  <div class="logo-strip">
+    <div class="logo-track" id="logo-track"></div>
+  </div>
+
+  <!-- ─── SERVICES ─── -->
+  <section id="services">
+    <div class="section-label reveal">What I Offer</div>
+    <h2 class="section-title reveal">My Services</h2>
+    <p class="section-sub reveal">End-to-end quality — from hands-on manual testing to automation at scale, AI-driven workflows, and production reliability across web & SaaS.</p>
+
+    <div class="services-grid">
+      <div class="srv-card reveal">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="srv-name">Manual Testing</div>
+        <p class="srv-desc">Functional, regression, smoke, UI/UX, API & E2E testing. Test plans, test design, execution, and clear defect reports with severity & priority classification.</p>
+      </div>
+      <div class="srv-card reveal">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <div class="srv-name">Test Automation</div>
+        <p class="srv-desc">Python + PyTest + Selenium / Playwright (basic) automation on the POM architecture. Scalable, maintainable, CI/CD-ready regression suites.</p>
+      </div>
+      <div class="srv-card reveal">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 9l3 3-3 3M13 15h3M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <div class="srv-name">API & Debugging</div>
+        <p class="srv-desc">REST API validation with Postman; Chrome DevTools (Network, Performance, Console, Application); mobile debugging with Charles Proxy, Fiddler & ADB.</p>
+      </div>
+      <div class="srv-card reveal">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="srv-name">AI-Driven QA</div>
+        <p class="srv-desc">Claude Code agents, MCP & Playwright MCP (basic) for test-case generation, automated execution, and bug analysis — wired into Jira, Slack & GitHub.</p>
+      </div>
+      <div class="srv-card reveal">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        </div>
+        <div class="srv-name">Production Monitoring</div>
+        <p class="srv-desc">Grafana, Datadog & Sentry monitoring; incident investigation via S3, CloudWatch & Athena logs with rigorous root cause analysis and hotfix validation.</p>
+      </div>
+      <div class="srv-card reveal">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="srv-name">QA Leadership & Process</div>
+        <p class="srv-desc">Test strategy, onboarding, grooming & KR planning. Kubernetes (k9s, Lens) and CI/CD collaboration with DevOps via Jenkins, GitHub Actions & Docker.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal">
+        <div class="about-avatar">
+          <div class="about-deco"></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label reveal">About Me</div>
+        <h2 class="section-title reveal">Senior QA Engineer<br>Across the Full SDLC</h2>
+        <p class="section-sub reveal">I don't just test software — I engineer quality across the entire lifecycle. With a Python / backend grounding (FastAPI, asyncio, SQL), I read systems from the inside out, which makes my test strategies sharper and my root cause analysis faster.</p>
+        <ul class="about-list reveal">
+          <li><strong>9+ years</strong> professional QA across the full SDLC — manual & automation</li>
+          <li>Lifted automation coverage <strong>35% → 64%</strong>; cut flaky rate <strong>7.7% → 4.2%</strong></li>
+          <li>Reduced bug/development ratio <strong>28% → 12%</strong> via UAT validation before release</li>
+          <li>Built an <strong>AI QA system</strong> with Claude Code — agents, MCP & Playwright MCP (basic)</li>
+          <li>Informal <strong>QA lead</strong> for a team of 4 — onboarding, strategy & coordination</li>
+          <li>Owned <strong>production monitoring</strong> (S3, Athena, Grafana, Datadog, Sentry) + incident root cause analysis</li>
+          <li>Designed a <strong>1,463+ test suite</strong> for a Solana trading bot (contract → smoke)</li>
+          <li>MSc Economic Cybernetics — <strong>National Mining University</strong>, 2013–2017</li>
+        </ul>
+        <a href="mailto:vnik96.96@gmail.com" class="btn-solid reveal" style="display:inline-flex">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Hire Me
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EXPERIENCE ─── -->
+  <section id="experience">
+    <div class="section-label reveal">Career</div>
+    <h2 class="section-title reveal">Work Experience</h2>
+    <p class="section-sub reveal">9+ years building quality engineering culture — from manual precision to automation scale, AI workflows and production reliability.</p>
+
+    <div class="exp-list">
+      <!-- Insider -->
+      <div class="exp-item reveal">
+        <div class="exp-top">
+          <div class="exp-role">QA Engineer</div>
+          <div class="exp-badge">Nov 2020 – Apr 2026</div>
+        </div>
+        <div class="exp-co">Insider One (Insider) · Remote — B2B Marketing SaaS</div>
+
+        <div class="exp-section-title">AI Tooling & Automation</div>
+        <ul class="exp-pts">
+          <li>Worked with <strong>AI tooling</strong> for test-case generation, automation & a bug analyser — built via agents, MCP & Playwright MCP (basic)</li>
+          <li>Maintained & extended a <strong>Selenium + PyTest (Page Object)</strong> automation framework; reviewed automation code</li>
+        </ul>
+
+        <div class="exp-section-title">Metrics & Impact</div>
+        <ul class="exp-pts">
+          <li>Lifted automation coverage <strong>35.26% → 63.71%</strong>; reduced flaky <strong>7.73% → 4.21%</strong>, failed <strong>11.67% → 8.91%</strong>, skip <strong>6.96% → 3.83%</strong></li>
+          <li>Cut bug/development ratio <strong>28% → 12%</strong> through UAT validation of fixes before production</li>
+          <li>Raised release stability from <strong>21 → 36 efforts</strong> per person per sprint by removing bottlenecks</li>
+        </ul>
+
+        <div class="exp-section-title">QA Leadership</div>
+        <ul class="exp-pts">
+          <li>Informal QA leadership in a team of 4 — onboarding, QA strategy (manual + automation) and daily coordination</li>
+          <li>Wrote test plans for KRs, distributed QA tasks, and led grooming, planning & QA bug-analysis sessions</li>
+        </ul>
+
+        <div class="exp-section-title">Monitoring & Incident Response</div>
+        <ul class="exp-pts">
+          <li>Owned production monitoring with <strong>Grafana, Datadog & Sentry</strong></li>
+          <li>Investigated incidents via S3, CloudWatch & Athena logs with root cause analysis; validated hotfixes</li>
+          <li>Worked with <strong>Kubernetes</strong> (k9s, Lens); collaborated with DevOps on CI/CD; built a QA knowledge base in Confluence</li>
+        </ul>
+      </div>
+
+      <!-- Lapin -->
+      <div class="exp-item reveal">
+        <div class="exp-top">
+          <div class="exp-role">QA Engineer</div>
+          <div class="exp-badge">Oct 2024 – Feb 2025</div>
+        </div>
+        <div class="exp-co">Lapin · Remote — AI Questionnaire Platform</div>
+        <ul class="exp-pts">
+          <li>Manual & automation testing of an <strong>AI-based (ChatGPT)</strong> questionnaire platform for enterprise clients</li>
+          <li>Developed <strong>Python (Selenium, PyTest)</strong> scripts for load testing and realistic data generation</li>
+          <li>Analysed & debugged production logs from Sentry; escalated critical findings to the dev team</li>
+        </ul>
+      </div>
+
+      <!-- MURKA -->
+      <div class="exp-item reveal">
+        <div class="exp-top">
+          <div class="exp-role">QA Engineer</div>
+          <div class="exp-badge">Mar 2018 – Nov 2020</div>
+        </div>
+        <div class="exp-co">MURKA · Dnipro — Mobile & Desktop Games</div>
+        <ul class="exp-pts">
+          <li>Authored comprehensive test documentation: User Stories, Test Cases, Checklists & Bug Reports</li>
+          <li>Functional & non-functional manual testing on <strong>iOS, Android & Windows 10</strong></li>
+          <li>Executed automated runs via Jenkins; debugged with Charles, ADB, Fiddler & Chrome DevTools</li>
+        </ul>
+      </div>
+
+      <!-- AMCON -->
+      <div class="exp-item reveal">
+        <div class="exp-top">
+          <div class="exp-role">QA Engineer / Project Manager</div>
+          <div class="exp-badge">Jan 2017 – Mar 2018</div>
+        </div>
+        <div class="exp-co">AMCON · Dnipro — Web & Mobile (Taxi, CRM)</div>
+        <ul class="exp-pts">
+          <li>Manual testing (smoke, functional, regression, UI) across Taxi platforms, CRM systems & mobile apps</li>
+          <li>Created Test Plans, Checklists & Bug Reports; estimated testing effort and managed timelines</li>
+          <li>Acted as project manager overseeing technical documentation & cross-team coordination</li>
+        </ul>
+      </div>
+
+      <!-- BMW -->
+      <div class="exp-item reveal">
+        <div class="exp-top">
+          <div class="exp-role">Content Manager / Sales Associate</div>
+          <div class="exp-badge">2015 – 2017</div>
+        </div>
+        <div class="exp-co">BMW Motorrad Dealership · Dnipro</div>
+        <ul class="exp-pts">
+          <li>Managed product catalogue & content on a WordPress site; maintained & grew social media accounts; advised customers on the showroom floor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SKILLS ─── -->
+  <section id="skills">
+    <div class="section-label reveal">Proficiency</div>
+    <h2 class="section-title reveal">My Skills</h2>
+    <p class="section-sub reveal">From manual precision to async pipelines, CI/CD, observability and AI-driven QA — the full toolbox.</p>
+
+    <!-- Block 1: Testing, Automation & AI -->
+    <div style="margin-bottom:3rem">
+      <div style="font-size:.72rem;font-weight:700;color:var(--purple);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.8rem;display:flex;align-items:center;gap:.8rem">
+        <span style="display:inline-block;width:28px;height:2px;background:var(--purple);border-radius:2px"></span>
+        Testing, Automation &amp; AI
+        <span style="display:inline-block;width:28px;height:2px;background:var(--purple);border-radius:2px"></span>
+      </div>
+      <div class="skills-cols">
+        <div class="reveal">
+          <div class="skill-group-title">Manual Testing</div>
+          <div class="skill-items" id="sk-manual"></div>
+        </div>
+        <div class="reveal">
+          <div class="skill-group-title">Automation & Frameworks</div>
+          <div class="skill-items" id="sk-auto"></div>
+        </div>
+        <div class="reveal">
+          <div class="skill-group-title">AI Tooling</div>
+          <div class="skill-items" id="sk-ai"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 2: Engineering, Infra & Data -->
+    <div>
+      <div style="font-size:.72rem;font-weight:700;color:var(--purple);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.8rem;display:flex;align-items:center;gap:.8rem">
+        <span style="display:inline-block;width:28px;height:2px;background:var(--purple);border-radius:2px"></span>
+        Engineering, Infra &amp; Data
+        <span style="display:inline-block;width:28px;height:2px;background:var(--purple);border-radius:2px"></span>
+      </div>
+      <div class="skills-cols">
+        <div class="reveal">
+          <div class="skill-group-title">API & Debugging</div>
+          <div class="skill-items" id="sk-api"></div>
+        </div>
+        <div class="reveal">
+          <div class="skill-group-title">CI/CD, Infra & Monitoring</div>
+          <div class="skill-items" id="sk-infra"></div>
+        </div>
+        <div class="reveal">
+          <div class="skill-group-title">Data, Backend & Test Mgmt</div>
+          <div class="skill-items" id="sk-data"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECT ─── -->
+  <section id="project">
+    <div class="section-label reveal">Personal Project</div>
+    <h2 class="section-title reveal">Featured Project</h2>
+    <p class="section-sub reveal">Real-world engineering & QA beyond the day job — built and tested end-to-end.</p>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Solana Sniper Bot</div>
+          <div class="project-tech" style="margin-top:.5rem">
+            <span class="tech-tag">Clean Architecture</span>
+            <span class="tech-tag">Python 3.11</span>
+            <span class="tech-tag">asyncio</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Redis</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">PyTest</span>
+          </div>
+        </div>
+      </div>
+      <p class="project-desc">
+        A high-performance trading bot that detects and purchases Solana tokens within <strong>100–300&nbsp;ms</strong> of launch — built on Clean Architecture (async Python) and covered end-to-end with a contract-first, AI-assisted QA workflow.
+      </p>
+      <ul class="project-pts">
+        <li>Layered test suite: <strong>105 files, 1,463 tests</strong> — contract (864), integration (313), docker/Postgres+Redis (62), plus unit, domain, e2e & smoke</li>
+        <li><strong>Contract-first</strong> approach: tests verify documented port-protocol behavior</li>
+        <li>Built a dedicated <strong>QA agent</strong> (Claude Code sub-agent) that automatically writes & verifies tests and runs checklist-based code reviews</li>
+        <li>Part of a <strong>multi-agent workflow</strong> — QA, dev, reviewer & researcher agents</li>
+        <li>Tested real integrations (RPC, WebSocket, PostgreSQL, Redis) via Docker Compose — production parity, no mocks</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─── EDUCATION & CERTIFICATIONS ─── -->
+  <section id="certifications">
+    <div class="section-label reveal">Credentials</div>
+    <h2 class="section-title reveal">Education & Certifications</h2>
+    <p class="section-sub reveal">Formal foundations plus continuous, self-directed learning in QA, automation and AI.</p>
+
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div>
+          <div class="cert-name">MSc, Economic Cybernetics</div>
+          <div class="cert-issuer">National Mining University · 2013–2017</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div>
+          <div class="cert-name">Base QA Course</div>
+          <div class="cert-issuer">SkillUP · 2016</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div>
+          <div class="cert-name">QA Automation Course</div>
+          <div class="cert-issuer">Udemy · 2021</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div>
+          <div class="cert-name">AI Engineering for QA</div>
+          <div class="cert-issuer">Self-directed · Claude Code, agents, MCP · ongoing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">Open to Senior QA roles — remote-first. Let's build reliable releases together.</p>
+
+    <div class="contact-cards">
+      <a href="mailto:vnik96.96@gmail.com" class="contact-card">
+        <div class="contact-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+        <div class="contact-card-lbl">Email</div>
+        <div class="contact-card-val">vnik96.96@gmail.com</div>
+      </a>
+      <a href="tel:+380506125956" class="contact-card">
+        <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.54 3.37 2 2 0 0 1 3.5 1.17h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.08 6.08l1.3-1.3a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="contact-card-lbl">Phone</div>
+        <div class="contact-card-val">+380 50 612 5956</div>
+      </a>
+      <a href="https://www.linkedin.com/in/nikita-vishnyakov-74922b140" target="_blank" class="contact-card">
+        <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div class="contact-card-lbl">LinkedIn</div>
+        <div class="contact-card-val">Nikita Vishnyakov</div>
+      </a>
+    </div>
+
+    <a href="mailto:vnik96.96@gmail.com" class="contact-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      Send Me a Message
+    </a>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <span>© 2026 Nikita Vishnyakov · Senior QA Engineer · Full SDLC · EN B2 · UA / RU Native</span>
+    <div style="display:flex;gap:1.5rem">
+      <a href="https://www.linkedin.com/in/nikita-vishnyakov-74922b140" target="_blank">LinkedIn</a>
+      <a href="mailto:vnik96.96@gmail.com">Email</a>
+      <a href="https://docs.google.com/document/d/1MrLz8gPCoI9yOrhkWq9MXpIOTpSkl-j-/edit?usp=sharing&amp;ouid=104041669079601420736&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">CV</a>
+    </div>
+  </footer>
+
+  <script>
+    /* NAV */
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', scrollY > 40);
+    });
+    const ham = document.getElementById('ham'), mob = document.getElementById('mob'), mobx = document.getElementById('mobx');
+    ham.addEventListener('click', () => mob.classList.add('open'));
+    mobx.addEventListener('click', () => mob.classList.remove('open'));
+    mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mob.classList.remove('open')));
+
+    /* LOGO STRIP */
+    const tools = ['Python','PyTest','Selenium','Playwright (basic)','Claude Code','MCP','Postman','Charles Proxy','Docker','Kubernetes','Jenkins','GitHub Actions','Grafana','Datadog','Sentry','PostgreSQL','Redis','BrowserStack','TestRail','FastAPI'];
+    const track = document.getElementById('logo-track');
+    [...tools,...tools].forEach(t => {
+      const pill = document.createElement('span');
+      pill.className = 'logo-pill';
+      pill.textContent = t;
+      track.appendChild(pill);
+    });
+
+    /* STATS COUNTER */
+    function animCount(el, target, suffix) {
+      const dur = 1800, start = performance.now();
+      (function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * ease) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    }
+    const statsObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          e.target.querySelectorAll('[data-target]').forEach(el => animCount(el, +el.dataset.target, el.dataset.suffix || ''));
+          statsObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.stat-item').forEach(el => statsObs.observe(el));
+
+    /* SKILLS DATA */
+    const sk = {
+      'sk-manual': [
+        'Functional','Regression','Smoke','UI/UX','API','E2E','Load Testing (basic)'
+      ],
+      'sk-auto': [
+        'Python','PyTest','Selenium','Playwright (basic)','POM architecture'
+      ],
+      'sk-ai': [
+        'Cursor','ChatGPT','Claude Code','Agents','Skills','MCP','Plugins','Prompt Workflows'
+      ],
+      'sk-api': [
+        'Postman','Charles Proxy','Fiddler','ADB','Chrome DevTools'
+      ],
+      'sk-infra': [
+        'Jenkins','GitHub Actions','Linux CLI','Docker','Kubernetes','k9s','Lens','Grafana','Sentry','Datadog','CloudWatch','Athena','Firebase'
+      ],
+      'sk-data': [
+        'PostgreSQL','MySQL','MongoDB','Redis','FastAPI','Pydantic','Celery','WebSockets','SQLAlchemy','Alembic','TestRail','Confluence','BrowserStack'
+      ]
+    };
+
+    Object.entries(sk).forEach(([id, items]) => {
+      const cont = document.getElementById(id);
+      if (!cont) return;
+      items.forEach(item => {
+        const pill = document.createElement('span');
+        pill.className = 'skill-pill';
+        pill.textContent = item;
+        cont.appendChild(pill);
+      });
+    });
+
+    /* SCROLL REVEAL */
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 70);
+          revObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+  </script>
+</body>
+
+</html>
