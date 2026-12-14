@@ -433,7 +433,7 @@
           <li>Built an <strong>AI QA system</strong> with Claude Code — agents, MCP & Playwright MCP (basic)</li>
           <li>Informal <strong>QA lead</strong> for a team of 4 — onboarding, strategy & coordination</li>
           <li>Owned <strong>production monitoring</strong> (S3, Athena, Grafana, Datadog, Sentry) + incident root cause analysis</li>
-          <li>Designed a <strong>1,463+ test suite</strong> for a Solana trading bot (contract → smoke)</li>
+          <li>Built a <strong>4,000+ test suite</strong> for a full-stack Solana trading system (contract → e2e)</li>
           <li>MSc Economic Cybernetics — <strong>National Mining University</strong>, 2013–2017</li>
         </ul>
         <a href="mailto:vnik96.96@gmail.com" class="btn-solid reveal" style="display:inline-flex">
@@ -608,27 +608,34 @@
       <div class="project-card reveal">
         <div class="project-top">
           <div>
-            <div class="project-name">Solana Sniper Bot</div>
+            <div class="project-name">Solana Sniper Bot &amp; Trading Terminal</div>
             <div class="project-tech" style="margin-top:.5rem">
               <span class="tech-tag">Clean Architecture</span>
               <span class="tech-tag">Python 3.11</span>
+              <span class="tech-tag">FastAPI</span>
               <span class="tech-tag">asyncio</span>
               <span class="tech-tag">PostgreSQL</span>
               <span class="tech-tag">Redis</span>
+              <span class="tech-tag">gRPC</span>
+              <span class="tech-tag">Polars · DuckDB</span>
               <span class="tech-tag">Docker</span>
               <span class="tech-tag">PyTest</span>
+              <span class="tech-tag">React + TypeScript (AI-generated)</span>
             </div>
           </div>
         </div>
         <p class="project-desc">
-          A high-performance trading bot that detects and purchases Solana tokens within <strong>100–300&nbsp;ms</strong> of launch — built on Clean Architecture (async Python) and covered end-to-end with a contract-first, AI-assisted QA workflow.
+          A full-stack trading system: a high-performance bot that detects and purchases Solana tokens within <strong>100–300&nbsp;ms</strong> of launch, a web trading terminal and a backtesting engine — built on Clean Architecture (async Python) and covered end-to-end with a contract-first, AI-assisted QA workflow.
         </p>
         <ul class="project-pts">
-          <li>Layered test suite: <strong>105 files, 1,463 tests</strong> — contract (864), integration (313), docker/Postgres+Redis (62), plus unit, domain, e2e & smoke</li>
+          <li>Layered test suite: <strong>4,080 tests</strong> — contract (1,413), use cases (1,064), domain (907), Docker/Postgres+Redis (177), backtest (159), plus unit, infra, e2e & smoke</li>
           <li><strong>Contract-first</strong> approach: tests verify documented port-protocol behavior</li>
           <li>Built a dedicated <strong>QA agent</strong> (Claude Code sub-agent) that automatically writes & verifies tests and runs checklist-based code reviews</li>
           <li>Part of a <strong>multi-agent workflow</strong> — QA, dev, reviewer & researcher agents</li>
           <li>Tested real integrations (RPC, WebSocket, PostgreSQL, Redis) via Docker Compose — production parity, no mocks</li>
+          <li><strong>Backend:</strong> FastAPI REST API, async worker pipeline and real-time data streams (Helius WebSockets, Chainstack gRPC)</li>
+          <li><strong>Backtesting engine</strong> that replays historical market data (Parquet, Polars, DuckDB) to evaluate strategies before going live</li>
+          <li><strong>Frontend</strong> generated with AI (Claude Code) from a Figma design: strategy builder, live token feed, session dashboards, trade reports, Telegram Mini App</li>
         </ul>
       </div>
 
